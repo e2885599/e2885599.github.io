@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var COLORS = ["#ff4d2e", "#ffb347", "#7c5cff", "#b4440c"];
+  var COLORS = ["#B6A7D8", "#D8D2F0", "#191970", "#9E93C4"];
   var DURATION = 900; // ms
   var currentRun = 0;
   var activeCv = null;
