@@ -53,7 +53,7 @@
 
     // ① 背景透明化：子頁自帶 :root 實色背景會蓋住 fixed 視差 canvas；
     //    改以 html 留主題 --bg 作最底基底（canvas 在其上、body 在更上），body 透明讓視差/短片透出。
-    root.style.background = theme.colors['--bg'] || '#1a0f2e';
+    root.style.background = theme.colors['--bg'] || '#fbfbfd';
     document.body.style.background = 'transparent';
     document.body.style.backgroundImage = 'none';
 
@@ -117,6 +117,7 @@
 
   function startParallax(type) {
     clearLoop();
+    if (!type || type === 'none') return; // 暖白克制主題：不啟動額外 canvas，避免永續動畫
     var c = ensureCanvas();
     if (!ctx) return;
     var W = c.width, H = c.height;

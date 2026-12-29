@@ -64,16 +64,16 @@
       parallax: 'wave-field',
       short: 'interactive'
     },
-    generic: {
-      label: '通用 / 工作室',
-      band: 'OODAV LAB · 金紫品牌',
-      psych: '金紫×品牌 — 回退到 OODAV 既定金紫設計語言',
-      colors: { '--bg':'#1a0f2e', '--bg2':'#241544', '--panel':'#2a1a4a', '--panel2':'#331f59',
-                '--line':'#4a2f7a', '--line2':'#63429c', '--accent':'#f5c970', '--accent2':'#8b6cff',
-                '--amber':'#ffd27a', '--ink':'#f7f0ff', '--muted':'#c6b3e6', '--muted2':'#9d86c4' },
-      parallax: 'aurora',
-      short: 'generic'
-    }
+    "generic": {
+          label: '通用 / 工作室',
+          band: 'OODAV LAB · 暖白＋朱砂',
+          psych: '暖白×克制 — 以 Apple 式留白與近黑文字，唯一強調色為朱砂',
+          colors: { '--bg':'#fbfbfd', '--bg2':'#f5f5f7', '--panel':'#ffffff', '--panel2':'#f5f5f7',
+                    '--line':'#e5e5e7', '--line2':'#d2d2d7', '--accent':'#b4440c', '--accent2':'#ff8a3d',
+                    '--amber':'#b7791f', '--ink':'#1d1d1f', '--muted':'#6e6e73', '--muted2':'#6e6e73' },
+          parallax: 'none',
+          short: 'generic'
+        }
   };
 
   // 文章路徑 → 主題 對照（全站文章，可證偽：每篇必歸類，否則預設 generic）
