@@ -2,27 +2,27 @@
 /* 金紫主題部署觸發戳記 2026-08-21 (強制 Pages 重建) */
 /* 金紫主題部署觸發戳記 2026-08-23C (強制 style.css 重建：首頁統計卡對齊修復) */
 /* ============================================================
-   OODAV LAB · 工作室官網樣式 v4（午夜藍 × 薰衣草藍 + 按鈕極光）
-   設計語言：午夜藍底、薰衣草藍文字、邊/陰影用不透明度、hover 極光邊框、
+   OODAV LAB · 工作室官網樣式 v5（奶油 × 薰衣草藍 + 按鈕極光）
+   設計語言：奶油底、深薰衣草字、邊/陰影用溫和深棕/藍調透明度，hover 極光邊框、
    點擊爆炸半徑由 data-burst 配置；不紫底、不漸層按鈕、不 glow。
-   品牌色：午夜藍 #191970 / 薰衣草藍 #B6A7D8；紫與金紫漸層已移除。
+   品牌色：奶油 #E6DFD4 / 深薰衣草 #4A3B78；強調 #B6A7D8；紫與金紫漸層已移除。
    細節修正與驗收見檔尾 LIGHT 與 LIGHT PASS 區塊。
    ============================================================ */
      /* 比例系統：h1 56 / h2 38 / h3 24 / h4 19 / lede 18 / body 16 / sm 14.5 / xs 13 / 2xs 12；
         h1/h2≈1.47、h2/h3≈1.58（≈1.5）；間距 4/8/16/24/32/48/64/96；
         容器 1160 → 720 → 560；圓角 8/12/16/24/999。 */
 :root{
-  /* 色彩（午夜藍 × 薰衣草藍 · 兩色 + 不透明度/陰影）
-     來源色：#191970（午夜藍）/ #B6A7D8（薰衣草藍）；muted 用 #9E93C4（藍調灰，派生）。
-     文字/按鈕只用這兩色；hover/邊框/陰影用不透明度，不引入新色相。 */
-  --bg:#191970; --bg2:#1E227F; --panel:#1B1F7D; --panel2:#232A8A;
-  --line:rgba(182,167,216,.22); --line2:rgba(182,167,216,.14);
-  --gold:#B6A7D8; --violet:#B6A7D8; --amber:#D8D2F0; --red:#9E93C4;
-  --txt:#B6A7D8; --muted:#9E93C4; --muted2:#9E93C4;
-  --grad:linear-gradient(90deg,#B6A7D8,#191970);
-  --grad-soft:linear-gradient(120deg,rgba(182,167,216,.12),rgba(25,25,112,.12));
-  --shadow:0 20px 60px rgba(0,0,0,.35);
-  --shadow-glow:0 0 0 1px rgba(182,167,216,.16),0 16px 50px rgba(0,0,0,.25);
+  /* 色彩（奶油 × 深薰衣草 · 底/字 + 強調/不透明度）
+     底/紙：#E6DFD4 / #FBF9F4；字：#4A3B78（深薰衣草，保對比）；muted #5E4E7A。
+     強調/邊/陰影用 #B6A7D8 與藍調透明度；hover 不引入新色相。 */
+  --bg:#E6DFD4; --bg2:#FBF9F4; --panel:#FBF9F4; --panel2:#D3CFC2;
+  --line:#CDC1B2; --line2:#BCB5AE;
+  --gold:#4A3B78; --violet:#B6A7D8; --amber:#D8D2F0; --red:#9E93C4;
+  --txt:#4A3B78; --muted:#5E4E7A; --muted2:#5E4E7A;
+  --grad:linear-gradient(90deg,#B6A7D8,#E6DFD4);
+  --grad-soft:linear-gradient(120deg,rgba(182,167,216,.12),rgba(230,223,212,.12));
+  --shadow:0 20px 60px rgba(72,60,45,.18);
+  --shadow-glow:0 0 0 1px rgba(182,167,216,.16),0 16px 50px rgba(72,60,45,.12);
 
   /* ── 字階令牌（modular scale，比率≈1.5）── */
   --fs-1:56px;                  /* h1 hero */
@@ -65,18 +65,18 @@ body{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","Ping
 /* 字體：系統無襯線；不掛外部 webfont（避免 AI 字體感與外部請求） */
 
 /* ============================================================
-   首頁分區 · 情緒色板（統一薰衣草藍）
-   解決「首頁顏色太單調」：各區段用不同底色，但情緒色統一收斂為薰衣草藍；仍守兩色基底。
-   兩色：午夜藍 #191970 / 薰衣草藍 #B6A7D8；邊/陰影/底色用不透明度與藍調 Tint。
+   首頁分區 · 情緒色板（統一深薰衣草）
+   解決「首頁顏色太單調」：各區段用不同底色，但情緒色統一收斂為深薰衣草；仍守奶油基底。
+   底/紙：#E6DFD4 / #FBF9F4；字：#4A3B78；強調：#B6A7D8；邊/陰影用不透明度與溫和深棕。
    ============================================================ */
 :root{
   /* 區段情緒色（覆寫級，供首頁各 section 使用） */
-  --mood-trust:#B6A7D8;      /* 信任（統一薰衣草藍） */
-  --mood-innovate:#B6A7D8;   /* 創新（統一薰衣草藍） */
-  --mood-value:#B6A7D8;      /* 權威（統一薰衣草藍） */
-  --mood-safe:#B6A7D8;       /* 安全（統一薰衣草藍） */
-  --mood-energy:#B6A7D8;     /* 能量（統一薰衣草藍） */
-  --mood-logic:#B6A7D8;      /* 邏輯（統一薰衣草藍） */
+  --mood-trust:#4A3B78;      /* 信任（統一深薰衣草） */
+  --mood-innovate:#4A3B78;   /* 創新（統一深薰衣草） */
+  --mood-value:#4A3B78;      /* 權威（統一深薰衣草） */
+  --mood-safe:#4A3B78;       /* 安全（統一深薰衣草） */
+  --mood-energy:#4A3B78;     /* 能量（統一深薰衣草） */
+  --mood-logic:#4A3B78;      /* 邏輯（統一深薰衣草） */
 }
 /* 首頁各區段：以情緒色做左上邊線 + 淡色光暈，拉開層次（非整頁換色，守品牌） */
 .sec-mood{position:relative;}
@@ -98,13 +98,13 @@ body{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","Ping
 /* 極光流動背景（canvas 置底，CSS 漸層兜底；每頁由 theme-inject 注入主題色，不共用固定金紫） */
 #aurora{position:fixed;inset:0;z-index:-2;width:100%;height:100%;display:block;
   background:
-    radial-gradient(1200px 700px at 82% -12%, rgba(182,167,216,.14), transparent 56%),
-    radial-gradient(900px 600px at 10% 110%, rgba(25,25,112,.12), transparent 55%),
+    radial-gradient(1200px 700px at 82% -12%, rgba(182,167,216,.16), transparent 56%),
+    radial-gradient(900px 600px at 10% 110%, rgba(230,223,212,.55), transparent 55%),
     var(--bg);
 }
 /* 移除全站共用細網格紋理：避免每頁都套同一個「編程方格視窗」感；
    各頁背景質感改由 theme-parallax canvas / theme-short 短片依主題各自呈現，互不共用。 */
-a{color:var(--gold);text-decoration:none}
+a{color:var(--txt);text-decoration:none}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--sp-3)}
 img{max-width:100%}
 
@@ -116,11 +116,11 @@ h4{font-size:var(--fs-4);line-height:1.35;font-weight:700}
 
 /* ---------------- 導覽 ---------------- */
 nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px) saturate(140%);
-  background:rgba(26,15,46,.7);border-bottom:1px solid var(--line)}
+  background:rgba(230,223,212,.82);border-bottom:1px solid var(--line)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--sp-6)}
 .brand{display:flex;align-items:center;gap:var(--sp-1);font-weight:800;letter-spacing:.6px;font-size:var(--fs-lede)}
 .logo{width:var(--sp-4);height:var(--sp-4);border-radius:var(--r-sm);
-  background:#B6A7D8;box-shadow:inset 0 0 0 4px #191970;
+  background:#4A3B78;box-shadow:inset 0 0 0 4px #E6DFD4;
   animation:none}
 .nav-links{display:flex;gap:var(--sp-3);font-size:var(--fs-sm)}
 .nav-links a{color:var(--muted);transition:.22s var(--ease);position:relative;padding:var(--sp-1) 0}
@@ -454,35 +454,34 @@ body.has-theme-band nav{top:calc(var(--tb-h,34px))}
 .theme-transparent{background:transparent!important}
 
 /* ============================================================
-   LIGHT PASS · 午夜藍 × 薰衣草藍（2026-12-30）
-   目標：移除奶油/棕；以 #191970 底、#B6A7D8 文字/強調；邊/陰影用不透明度；
-   按鈕改實心圓角（無漸層、無 glow）；卡片等寬機械感拆解為留白與層次。
-   驗收：computed style + 截圖像素 + 行動版無水平溢出。
+   LIGHT PASS · 奶油 × 深薰衣草（2026-12-30 退版）
+   目標：回奶油/紙底；文字/強調保留深薰衣草（#4A3B78）與 #B6A7D8；
+   邊/陰影用溫和深棕/藍調透明度；無漸層按鈕、無 glow。
    ============================================================ */
 body{background:var(--bg)}
 
-/* 導覽：高不透明午夜藍，邊界乾淨 */
-nav{background:rgba(25,25,112,.92);border-bottom-color:var(--line)}
+/* 導覽：奶油高不透明，邊界乾淨 */
+nav{background:rgba(230,223,212,.92);border-bottom-color:var(--line)}
 .nav-links a{color:var(--muted)}
 .nav-links a::after{background:var(--gold)}
 .nav-links a.active,.nav-links a:hover{color:var(--txt)}
 
-/* Hero：大上留白、實色文字；光暈改午夜/薰衣草低透明 */
+/* Hero：大上留白、實色文字；光暈改奶油/薰衣草低透明 */
 .hero{padding-top:clamp(64px,8vw,120px)}
 .hero::before{
   background:
-    radial-gradient(900px 520px at 82% 118%, #1B1F7D 0%, rgba(27,31,125,0) 70%),
-    radial-gradient(700px 420px at 8% 0%, rgba(182,167,216,.07), transparent 70%);
+    radial-gradient(900px 520px at 82% 118%, #FBF9F4 0%, rgba(251,249,244,0) 70%),
+    radial-gradient(700px 420px at 8% 0%, rgba(182,167,216,.08), transparent 70%);
   opacity:1;
 }
 h1,h2{letter-spacing:-0.02em}
 h1 .grad{background:none;color:var(--txt);-webkit-text-fill-color:var(--txt)}
-.tag{color:var(--gold);border-color:var(--line2);background:rgba(182,167,216,.10)}
+.tag{color:var(--txt);border-color:var(--line2);background:rgba(182,167,216,.12)}
 .lede{color:var(--muted)}
 .cta-sub{margin:16px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
 .cta{align-items:center}
 
-/* 按鈕：圓角 pill、實心薰衣草底/午夜字；hover 互換兩色；無 glow */
+/* 按鈕：圓角 pill、深薰衣草底/奶油字；hover 加深，無 glow */
 .btn{
   min-width:0;min-height:48px;padding:14px 22px;border-radius:999px;
   font-size:15px;font-weight:500;letter-spacing:0;line-height:1.4;
@@ -490,28 +489,28 @@ h1 .grad{background:none;color:var(--txt);-webkit-text-fill-color:var(--txt)}
   box-shadow:none;backdrop-filter:none;
 }
 .btn-pri{
-  min-height:56px;padding:16px 28px;background:var(--gold);color:#191970;
-  border:1px solid var(--gold);box-shadow:none;
+  min-height:56px;padding:16px 28px;background:#4A3B78;color:#FBF9F4;
+  border:1px solid #4A3B78;box-shadow:none;
 }
-.btn-pri:hover{background:#191970;color:var(--gold);border-color:#191970;transform:translateY(-1px);box-shadow:none}
+.btn-pri:hover{background:#5C4B7D;color:#FBF9F4;border-color:#5C4B7D;transform:translateY(-1px);box-shadow:none}
 .btn-ghost{
   background:transparent;border-color:var(--line2);color:var(--txt);
 }
-.btn-ghost:hover{background:rgba(182,167,216,.10);border-color:var(--txt);color:var(--txt);transform:translateY(-1px);box-shadow:none}
+.btn-ghost:hover{background:rgba(182,167,216,.12);border-color:var(--txt);color:var(--txt);transform:translateY(-1px);box-shadow:none}
 /* 次要動作：文字鏈，形成明確的階層（主按鈕 > 文字鏈） */
 .btn-text{
   min-width:0;min-height:44px;padding:8px 2px;border-radius:0;
   background:none;border:0;color:var(--txt);font-size:15px;font-weight:500;
   display:inline-flex;align-items:center;gap:6px;
 }
-.btn-text:hover{color:var(--gold)}
+.btn-text:hover{color:#4A3B78}
 .btn-text .arrow{transition:transform .22s var(--ease)}
 .btn-text:hover .arrow{transform:translateX(3px)}
 /* 極光邊框：hover/focus 時出現，兩色旋轉，不覆蓋文字 */
 .btn-aurora{position:relative;overflow:hidden}
 .btn-aurora::before{
   content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;
-  background:conic-gradient(from 0deg,#D8D2F0,#B6A7D8,#191970,#B6A7D8,#D8D2F0);
+  background:conic-gradient(from 0deg,#D8D2F0,#B6A7D8,#4A3B78,#B6A7D8,#D8D2F0);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
   opacity:0;transition:none;pointer-events:none;
@@ -522,82 +521,82 @@ h1 .grad{background:none;color:var(--txt);-webkit-text-fill-color:var(--txt)}
   .btn-aurora:hover::before,.btn-aurora:focus-visible::before{animation:none}
 }
 
-/* Hero 圖：午夜藍底、細薰衣草邊、深影；角標改薰衣草牌 */
-.hero-img{border-color:var(--line);box-shadow:0 24px 80px rgba(0,0,0,.45);background:#1B1F7D}
-.hero-img img{filter:grayscale(1) contrast(1.06)}
-.hero-img::after{background:linear-gradient(180deg,rgba(182,167,216,.10) 0%,rgba(25,25,112,.94) 78%)}
+/* Hero 圖：奶油底、細深薰衣草邊、溫和深棕影；角標改薰衣草牌 */
+.hero-img{border-color:var(--line);box-shadow:0 24px 80px rgba(72,60,45,.18);background:#FBF9F4}
+.hero-img img{filter:none}
+.hero-img::after{background:linear-gradient(180deg,rgba(182,167,216,.10) 0%,rgba(230,223,212,.94) 78%)}
 .hero-badge{background:rgba(182,167,216,.14);color:var(--txt);border-color:var(--line)}
 .hero-badge .dot{background:var(--gold);box-shadow:none;animation:none}
 
-/* 統計：午夜藍卡、薰衣草字 */
+/* 統計：紙卡、深薰衣草字 */
 .stats{gap:12px}
-.stat{background:#1B1F7D;border-color:var(--line);box-shadow:none}
+.stat{background:#FBF9F4;border-color:var(--line);box-shadow:none}
 .stat::before{display:none}
-.stat:hover{transform:none;border-color:var(--txt);box-shadow:0 12px 32px rgba(0,0,0,.30)}
+.stat:hover{transform:none;border-color:var(--txt);box-shadow:0 12px 32px rgba(72,60,45,.12)}
 .stat b{color:var(--txt)}
 .stat span{color:var(--muted)}
 
-/* 區段：午夜藍 / 稍亮午夜藍交替，取消彩色左線與彩色 h2 */
-.sec-mood{background:#191970}
+/* 區段：奶油 / 紙交替，取消彩色左線與彩色 h2 */
+.sec-mood{background:#E6DFD4}
 .sec-mood::before{display:none}
 .sec-mood::after{display:none}
-.mood-value{background:#191970}
-.mood-trust{background:#1E227F}
-.mood-innovate{background:#191970}
-.sec-mood .sec-head .k,.sec-mood .k{color:var(--gold)}
+.mood-value{background:#E6DFD4}
+.mood-trust{background:#FBF9F4}
+.mood-innovate{background:#E6DFD4}
+.sec-mood .sec-head .k,.sec-mood .k{color:var(--txt)}
 .sec-mood .sec-head .k::before{content:""}
 .sec-mood .sec-head h2{color:var(--txt)}
 .sec-mood .card,.sec-mood .why .item{
-  background:#1B1F7D;border-color:var(--line);box-shadow:inset 0 1px 0 rgba(182,167,216,.10);
+  background:#FBF9F4;border-color:var(--line);box-shadow:inset 0 1px 0 rgba(182,167,216,.12);
 }
 .sec-mood .card:hover,.sec-mood .why .item:hover{
-  border-color:var(--txt);box-shadow:0 16px 40px rgba(0,0,0,.30);transform:translateY(-2px);
+  border-color:var(--txt);box-shadow:0 16px 40px rgba(72,60,45,.12);transform:translateY(-2px);
 }
 .sec-mood .card::after{background:var(--txt)}
 .card .ic{display:none}
-.idx{display:block;margin-bottom:14px;font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--gold)}
+.idx{display:block;margin-bottom:14px;font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--txt)}
 .card h3,.why .item h4{color:var(--txt)}
 .card p,.card ul,.why .item p{color:var(--muted)}
-.card ul li::before{content:"";top:50%;left:0;width:14px;height:1px;background:var(--gold);transform:translateY(-50%)}
+.card ul li::before{content:"";top:50%;left:0;width:14px;height:1px;background:var(--txt);transform:translateY(-50%)}
 .why .item h4{color:var(--txt)}
 
-/* 報價：午夜藍卡、實心 featured 邊、ribbon 薰衣草 */
+/* 報價：紙卡、實心 featured 邊、ribbon 深薰衣草 */
 .price{gap:16px}
-.tier{background:#1B1F7D;border-color:var(--line);box-shadow:none}
-.tier:hover{transform:translateY(-2px);border-color:var(--txt);box-shadow:0 16px 40px rgba(0,0,0,.30)}
-.tier.featured{border-color:var(--txt);box-shadow:inset 0 0 0 1px var(--txt),0 20px 50px rgba(0,0,0,.35)}
-.tier.featured:hover{box-shadow:inset 0 0 0 1px var(--txt),0 26px 60px rgba(0,0,0,.40)}
+.tier{background:#FBF9F4;border-color:var(--line);box-shadow:none}
+.tier:hover{transform:translateY(-2px);border-color:var(--txt);box-shadow:0 16px 40px rgba(72,60,45,.12)}
+.tier.featured{border-color:var(--txt);box-shadow:inset 0 0 0 1px var(--txt),0 20px 50px rgba(72,60,45,.15)}
+.tier.featured:hover{box-shadow:inset 0 0 0 1px var(--txt),0 26px 60px rgba(72,60,45,.20)}
 .tier .trange{color:var(--txt)}
 .tier .tsub,.tier ul{color:var(--muted)}
-.tier ul li::before{content:"";top:50%;left:0;width:12px;height:12px;border:1.5px solid var(--gold);border-radius:50%;transform:translateY(-50%)}
-.ribbon{background:var(--gold);color:#191970;box-shadow:none}
+.tier ul li::before{content:"";top:50%;left:0;width:12px;height:12px;border:1.5px solid var(--txt);border-radius:50%;transform:translateY(-50%)}
+.ribbon{background:#4A3B78;color:#E6DFD4;box-shadow:none}
 
-/* 收尾薰衣草帶：午夜字 + 午夜按鈕，提供全頁最強對比 */
-.contact{background:var(--gold);border-color:var(--gold);color:#191970}
+/* 收尾深薰衣草帶：奶油字 + 奶油按鈕，提供全頁最強對比 */
+.contact{background:#4A3B78;border-color:#4A3B78;color:#E6DFD4}
 .contact::before{display:none}
-.contact h2{color:#191970}
-.contact p{color:rgba(25,25,112,.82)}
-.contact .btn-pri{background:#191970;color:var(--gold);border-color:#191970}
-.contact .btn-pri:hover{background:#232A8A;color:var(--gold);border-color:var(--gold)}
+.contact h2{color:#E6DFD4}
+.contact p{color:rgba(230,223,212,.82)}
+.contact .btn-pri{background:#E6DFD4;color:#4A3B78;border-color:#E6DFD4}
+.contact .btn-pri:hover{background:#B6A7D8;color:#4A3B78;border-color:#B6A7D8}
 
-/* 頁尾：午夜藍底 */
-footer{background:#191970;border-top-color:var(--line);color:var(--muted)}
+/* 頁尾：奶油底 */
+footer{background:#E6DFD4;border-top-color:var(--line);color:var(--muted)}
 .sitemap a:hover,.backtop a{color:var(--txt)}
 
-/* 作品卡：午夜藍卡、薰衣草細邊；hover 只加深陰影 */
-.lab-card{background:#1B1F7D;border-color:var(--line);box-shadow:none}
-.lab-card:hover{border-color:var(--txt);box-shadow:0 16px 40px rgba(0,0,0,.30)}
-.lab-card .badge{color:var(--gold);border-color:var(--line2);background:rgba(182,167,216,.10)}
+/* 作品卡：紙卡、深薰衣草細邊；hover 只加深陰影 */
+.lab-card{background:#FBF9F4;border-color:var(--line);box-shadow:none}
+.lab-card:hover{border-color:var(--txt);box-shadow:0 16px 40px rgba(72,60,45,.12)}
+.lab-card .badge{color:var(--txt);border-color:var(--line2);background:rgba(182,167,216,.12)}
 .lab-card .mini span{background:rgba(182,167,216,.12);border-color:var(--line);color:var(--muted)}
-.theme-img{border-color:var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.theme-img{border-color:var(--line);box-shadow:0 20px 60px rgba(72,60,45,.15)}
 .theme-img:hover{border-color:var(--txt)}
-.toc .btn{background:#1B1F7D;border-color:var(--line2)}
+.toc .btn{background:#FBF9F4;border-color:var(--line2)}
 
 /* 短片/示範：畫面保持暗（影片本體），外框與控制條改克制 */
-.reel,.story{border-color:var(--line);box-shadow:0 24px 80px rgba(0,0,0,.40)}
+.reel,.story{border-color:var(--line);box-shadow:0 24px 80px rgba(72,60,45,.18)}
 .reel-ctrl{background:rgba(20,20,20,.72);border-color:rgba(255,255,255,.18)}
 .rc-btn{color:#d2d2d7}
-.rc-btn.is-active{background:var(--gold);color:#191970;box-shadow:none}
+.rc-btn.is-active{background:#B6A7D8;color:#4A3B78;box-shadow:none}
 .reel-cap,.story-hint{background:rgba(20,20,20,.72);color:#fff;border-color:rgba(255,255,255,.18)}
 .reel-cap .dot,.story-hint .dot{background:var(--amber);box-shadow:none}
 

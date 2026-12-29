@@ -66,12 +66,12 @@
     },
     "generic": {
           label: '通用 / 工作室',
-          band: 'OODAV LAB · 午夜藍×薰衣草藍',
-          psych: '兩色 × 克制 — 午夜藍 #191970 底、薰衣草藍 #B6A7D8 文字/強調',
-                colors: { '--bg':'#191970', '--bg2':'#1E227F', '--panel':'#1B1F7D', '--panel2':'#232A8A',
-                          '--line':'#4E4880', '--line2':'#3E3970', '--accent':'#B6A7D8', '--accent2':'#D8D2F0',
-                          '--amber':'#B6A7D8', '--ink':'#191970', '--txt':'#B6A7D8', '--gold':'#B6A7D8',
-                          '--violet':'#B6A7D8', '--red':'#9E93C4', '--muted':'#9E93C4', '--muted2':'#9E93C4' },
+          band: 'OODAV LAB · 奶油×深薰衣草',
+          psych: '奶油 × 深薰衣草 — #E6DFD4 底、#4A3B78 字、#B6A7D8 強調',
+                colors: { '--bg':'#E6DFD4', '--bg2':'#FBF9F4', '--panel':'#FBF9F4', '--panel2':'#D3CFC2',
+                          '--line':'#CDC1B2', '--line2':'#BCB5AE', '--accent':'#B6A7D8', '--accent2':'#D8D2F0',
+                          '--amber':'#D8D2F0', '--ink':'#4A3B78', '--txt':'#4A3B78', '--gold':'#4A3B78',
+                          '--violet':'#B6A7D8', '--red':'#9E93C4', '--muted':'#5E4E7A', '--muted2':'#5E4E7A' },
           parallax: 'none',
           short: 'generic'
         }

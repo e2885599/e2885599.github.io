@@ -53,7 +53,7 @@
 
     // ① 背景透明化：子頁自帶 :root 實色背景會蓋住 fixed 視差 canvas；
     //    改以 html 留主題 --bg 作最底基底（canvas 在其上、body 在更上），body 透明讓視差/短片透出。
-    root.style.background = theme.colors['--bg'] || '#191970';
+    root.style.background = theme.colors['--bg'] || '#E6DFD4';
     document.body.style.background = 'transparent';
     document.body.style.backgroundImage = 'none';
 
