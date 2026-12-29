@@ -53,7 +53,7 @@
 
     // ① 背景透明化：子頁自帶 :root 實色背景會蓋住 fixed 視差 canvas；
     //    改以 html 留主題 --bg 作最底基底（canvas 在其上、body 在更上），body 透明讓視差/短片透出。
-    root.style.background = theme.colors['--bg'] || '#fbfbfd';
+    root.style.background = theme.colors['--bg'] || '#E6DFD4';
     document.body.style.background = 'transparent';
     document.body.style.backgroundImage = 'none';
 
@@ -117,7 +117,7 @@
 
   function startParallax(type) {
     clearLoop();
-    if (!type || type === 'none') return; // 暖白克制主題：不啟動額外 canvas，避免永續動畫
+    if (!type || type === 'none') return; // 9 色調克制主題：不啟動額外 canvas，避免永續動畫
     var c = ensureCanvas();
     if (!ctx) return;
     var W = c.width, H = c.height;
@@ -135,7 +135,7 @@
           ctx.beginPath(); ctx.moveTo(0, off); ctx.lineTo(W, off - W * 0.3); ctx.stroke();
         }
       } else if (type === 'aurora') {
-        // 首頁/通用：柔和流光帶（金紫品牌，與方格網區分，不共用質感）
+        // 首頁/通用：柔和流光帶（9 色調，與方格網區分，不共用質感）
         for (var a = 0; a < 3; a++) {
           var ay = H * (0.25 + a * 0.27) + Math.sin(t * 0.3 + a) * 40;
           var grad = ctx.createLinearGradient(0, ay, W, ay + 60);

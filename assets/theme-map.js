@@ -66,11 +66,11 @@
     },
     "generic": {
           label: '通用 / 工作室',
-          band: 'OODAV LAB · 暖白＋朱砂',
-          psych: '暖白×克制 — 以 Apple 式留白與近黑文字，唯一強調色為朱砂',
-          colors: { '--bg':'#fbfbfd', '--bg2':'#f5f5f7', '--panel':'#ffffff', '--panel2':'#f5f5f7',
-                    '--line':'#e5e5e7', '--line2':'#d2d2d7', '--accent':'#b4440c', '--accent2':'#ff8a3d',
-                    '--amber':'#b7791f', '--ink':'#1d1d1f', '--muted':'#6e6e73', '--muted2':'#6e6e73' },
+          band: 'OODAV LAB · 蛋白×深棕',
+          psych: '9 色調×克制 — 蛋白、深奶油、沙與棕；文字以 #63594F / #685F54',
+                colors: { '--bg':'#E6DFD4', '--bg2':'#FBF9F4', '--panel':'#FBF9F4', '--panel2':'#D3CFC2',
+                          '--line':'#CDC1B2', '--line2':'#BCB5AE', '--accent':'#63594F', '--accent2':'#DED0AE',
+                          '--amber':'#BCB5AE', '--ink':'#63594F', '--muted':'#685F54', '--muted2':'#685F54' },
           parallax: 'none',
           short: 'generic'
         }
@@ -122,7 +122,7 @@
     'scan-lines': '對帳掃描線（綠通過）',
     'game-particles': '遊戲粒子場（紫創新）',
     'wave-field': '波場視差（藍信任）',
-    'aurora': '極光流動（品牌金紫）'
+    'aurora': '極光流動（9 色調）'
   };
 
   return {

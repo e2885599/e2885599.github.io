@@ -2,26 +2,27 @@
 /* 金紫主題部署觸發戳記 2026-08-21 (強制 Pages 重建) */
 /* 金紫主題部署觸發戳記 2026-08-23C (強制 style.css 重建：首頁統計卡對齊修復) */
 /* ============================================================
-   OODAV LAB · 工作室官網樣式 v4（暖白 / Apple 式克制 + 按鈕極光）
-   設計語言：暖白底、近黑文字、單一朱砂強調、hover 極光邊框、
+   OODAV LAB · 工作室官網樣式 v4（奶油 / Apple 式克制 + 按鈕極光）
+   設計語言：9 色調底、深棕文字、沙/棕強調、hover 極光邊框、
    點擊爆炸半徑由 data-burst 配置；不紫底、不漸層按鈕、不 glow。
-   品牌色：朱砂 #b4440c / 琥珀 #b7791f / 深鐵 #1d1d1f；紫只保留於極光漸層。
+   品牌色：9 色調（蛋白 #FBF9F4 / 深奶油 #E6DFD4 / 沙 #DED0AE / 棕 #63594F）；紫與金紫漸層已移除。
    細節修正與驗收見檔尾 LIGHT 與 LIGHT PASS 區塊。
    ============================================================ */
      /* 比例系統：h1 56 / h2 38 / h3 24 / h4 19 / lede 18 / body 16 / sm 14.5 / xs 13 / 2xs 12；
         h1/h2≈1.47、h2/h3≈1.58（≈1.5）；間距 4/8/16/24/32/48/64/96；
         容器 1160 → 720 → 560；圓角 8/12/16/24/999。 */
 :root{
-  /* 色彩（暖白主題 · Apple 式留白 + 近黑文字 + 朱砂強調）
-     品牌強調：朱砂 #b4440c（文字）/ #ff4d2e（圖形）；紫只保留在按鈕極光漸層內，不作為底色。 */
-  --bg:#fbfbfd; --bg2:#f5f5f7; --panel:#ffffff; --panel2:#f5f5f7;
-  --line:#e5e5e7; --line2:#d2d2d7;
-  --gold:#b4440c; --violet:#8b6cff; --amber:#b7791f; --red:#c2410c;
-  --txt:#1d1d1f; --muted:#6e6e73; --muted2:#6e6e73;
-  --grad:linear-gradient(90deg,#b4440c,#ff8a3d);
-  --grad-soft:linear-gradient(120deg,rgba(180,68,12,.10),rgba(255,138,61,.10));
-  --shadow:0 20px 60px rgba(0,0,0,.08);
-  --shadow-glow:0 0 0 1px rgba(180,68,12,.14),0 16px 50px rgba(0,0,0,.06);
+  /* 色彩（9 色調 · 蛋白/深奶油/沙/棕）
+     依圖像測得 9 色：#FBF9F4、#E6DFD4、#D3CFC2、#CDC1B2、#DED0AE、
+     #BCB5AE、#A79E8E、#847B71、#63594F；文字用 #63594F / #685F54（由棕調加深）。 */
+  --bg:#E6DFD4; --bg2:#FBF9F4; --panel:#FBF9F4; --panel2:#D3CFC2;
+  --line:#CDC1B2; --line2:#BCB5AE;
+  --gold:#63594F; --violet:#A79E8E; --amber:#DED0AE; --red:#847B71;
+  --txt:#63594F; --muted:#685F54; --muted2:#685F54;
+  --grad:linear-gradient(90deg,#63594F,#DED0AE);
+  --grad-soft:linear-gradient(120deg,rgba(99,89,79,.10),rgba(222,208,174,.10));
+  --shadow:0 20px 60px rgba(72,60,45,.12);
+  --shadow-glow:0 0 0 1px rgba(99,89,79,.14),0 16px 50px rgba(72,60,45,.06);
 
   /* ── 字階令牌（modular scale，比率≈1.5）── */
   --fs-1:56px;                  /* h1 hero */
@@ -66,7 +67,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display"
 
 /* ============================================================
    首頁多彩化 · 分區段情緒色板（色彩心理學 + Odoo 企業信任藍/創新紫靈感內化）
-   解決「首頁顏色太單調」：各區段用不同情緒色，但仍守金紫品牌基底。
+   解決「首頁顏色太單調」：各區段用不同情緒色，但仍守 9 色調基底。
    色板依據：藍=信任/專業、紫=高端/創新、金=權威/價值、綠=安全/通過、橙=能量。
    ============================================================ */
 :root{
@@ -98,8 +99,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display"
 /* 極光流動背景（canvas 置底，CSS 漸層兜底；每頁由 theme-inject 注入主題色，不共用固定金紫） */
 #aurora{position:fixed;inset:0;z-index:-2;width:100%;height:100%;display:block;
   background:
-    radial-gradient(1200px 700px at 82% -12%, rgba(255,138,61,.10), transparent 56%),
-    radial-gradient(900px 600px at 10% 110%, rgba(180,68,12,.08), transparent 55%),
+    radial-gradient(1200px 700px at 82% -12%, rgba(222,208,174,.12), transparent 56%),
+    radial-gradient(900px 600px at 10% 110%, rgba(99,89,79,.07), transparent 55%),
     var(--bg);
 }
 /* 移除全站共用細網格紋理：避免每頁都套同一個「編程方格視窗」感；
@@ -120,7 +121,7 @@ nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px) saturate(140%);
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--sp-6)}
 .brand{display:flex;align-items:center;gap:var(--sp-1);font-weight:800;letter-spacing:.6px;font-size:var(--fs-lede)}
 .logo{width:var(--sp-4);height:var(--sp-4);border-radius:var(--r-sm);
-  background:#1d1d1f;box-shadow:inset 0 0 0 4px var(--bg);
+  background:#63594F;box-shadow:inset 0 0 0 4px var(--bg);
   animation:none}
 .nav-links{display:flex;gap:var(--sp-3);font-size:var(--fs-sm)}
 .nav-links a{color:var(--muted);transition:.22s var(--ease);position:relative;padding:var(--sp-1) 0}
@@ -413,7 +414,7 @@ footer{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-5);color:
   box-shadow:0 4px 20px color-mix(in srgb,var(--accent) 35%, transparent);
   backdrop-filter:blur(8px);
 }
-#theme-band .tb-dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;flex:none;animation:pulse 2s infinite}
+#theme-band .tb-dot{width:9px;height:9px;border-radius:50%;background:#FBF9F4;box-shadow:none;flex:none;animation:none}
 #theme-band .tb-label{font-weight:800;letter-spacing:1px;white-space:nowrap}
 #theme-band .tb-psych{color:color-mix(in srgb,var(--ink) 85%, transparent);opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:640px){#theme-band .tb-psych{display:none}}
@@ -421,8 +422,8 @@ footer{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-5);color:
 body.has-theme-band nav{top:calc(var(--tb-h,34px))}
 #theme-band ~ nav{top:var(--tb-h,34px)}
 
-/* ② 首頁多彩化：各分區以「情緒色塊」做滿寬漸層背景（Odoo 企業感多彩色塊靈感），解決整頁金紫單調 */
-/*   每區 refs 其 --mood-* 情緒色（已在 :root 定義），並以 color-mix 與品牌金紫基底融合，不破壞整體調性。 */
+/* ② 首頁多彩化：各分區以「情緒色塊」做滿寬漸層背景（Odoo 企業感多彩色塊靈感），解決整頁單調 */
+/*   每區 refs 其 --mood-* 情緒色（已在 :root 定義），並以 color-mix 與 9 色調基底融合，不破壞整體調性。 */
 .sec-mood{overflow:hidden}
 .sec-mood::after{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -454,35 +455,35 @@ body.has-theme-band nav{top:calc(var(--tb-h,34px))}
 .theme-transparent{background:transparent!important}
 
 /* ============================================================
-   LIGHT PASS · 暖白 / Apple 式克制（2026-12-30）
-   目標：移除紫底與漸層金紫；近黑文字 + 暖白底 + 單一朱砂強調；
+   LIGHT PASS · 9 色調 / Apple 式克制（2026-12-30）
+   目標：移除紫底與漸層金紫；深棕文字 + 蛋白/深奶油底 + 單一棕強調；
    按鈕改實心圓角（無漸層、無 glow）；卡片等寬機械感拆解為留白與層次。
    驗收：computed style + 截圖像素 + 行動版無水平溢出。
    ============================================================ */
 body{background:var(--bg)}
 
-/* 導覽：毛玻璃改高不透明白，邊界乾淨 */
-nav{background:rgba(251,251,253,.84);border-bottom-color:var(--line)}
+/* 導覽：毛玻璃改高不透明奶油，邊界乾淨 */
+nav{background:rgba(230,223,212,.92);border-bottom-color:var(--line)}
 .nav-links a{color:var(--muted)}
 .nav-links a::after{background:var(--gold)}
 .nav-links a.active,.nav-links a:hover{color:var(--txt)}
 
-/* Hero：更大的上留白，漸層文字改實色；光暈改為暖灰 */
+/* Hero：更大的上留白，漸層文字改實色；光暈改為奶油/沙 */
 .hero{padding-top:clamp(64px,8vw,120px)}
 .hero::before{
   background:
-    radial-gradient(900px 520px at 82% 118%, #f5f5f7 0%, rgba(245,245,247,0) 70%),
-    radial-gradient(700px 420px at 8% 0%, rgba(255,138,61,.05), transparent 70%);
+    radial-gradient(900px 520px at 82% 118%, #FBF9F4 0%, rgba(251,249,244,0) 70%),
+    radial-gradient(700px 420px at 8% 0%, rgba(222,208,174,.06), transparent 70%);
   opacity:1;
 }
 h1,h2{letter-spacing:-0.02em}
 h1 .grad{background:none;color:var(--txt);-webkit-text-fill-color:var(--txt)}
-.tag{color:var(--gold);border-color:var(--line2);background:#fff}
+.tag{color:var(--gold);border-color:var(--line2);background:#FBF9F4}
 .lede{color:var(--muted)}
 .cta-sub{margin:16px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
 .cta{align-items:center}
 
-/* 按鈕：圓角 pill、實心、近黑；無漸層、無 glow、無燈泡光暈 */
+/* 按鈕：圓角 pill、實心、奶油白字；無漸層、無 glow、無燈泡光暈 */
 .btn{
   min-width:0;min-height:48px;padding:14px 22px;border-radius:999px;
   font-size:15px;font-weight:500;letter-spacing:0;line-height:1.4;
@@ -490,15 +491,15 @@ h1 .grad{background:none;color:var(--txt);-webkit-text-fill-color:var(--txt)}
   box-shadow:none;backdrop-filter:none;
 }
 .btn-pri{
-  min-height:56px;padding:16px 28px;background:var(--txt);color:#fff;
+  min-height:56px;padding:16px 28px;background:var(--txt);color:#FBF9F4;
   border:1px solid var(--txt);box-shadow:none;
 }
-.btn-pri:hover{background:#000;color:#fff;border-color:#000;transform:translateY(-1px);box-shadow:none}
+.btn-pri:hover{background:#575047;color:#FBF9F4;border-color:#575047;transform:translateY(-1px);box-shadow:none}
 .btn-ghost{
   background:transparent;border-color:var(--line2);color:var(--txt);
 }
-.btn-ghost:hover{background:#fff;border-color:var(--txt);color:var(--txt);transform:translateY(-1px);box-shadow:none}
-/* 次要動作：文字鏈，形成明確的漸層式強調（主按鈕 > 文字鏈） */
+.btn-ghost:hover{background:#FBF9F4;border-color:var(--txt);color:var(--txt);transform:translateY(-1px);box-shadow:none}
+/* 次要動作：文字鏈，形成明確的階層（主按鈕 > 文字鏈） */
 .btn-text{
   min-width:0;min-height:44px;padding:8px 2px;border-radius:0;
   background:none;border:0;color:var(--txt);font-size:15px;font-weight:500;
@@ -507,11 +508,11 @@ h1 .grad{background:none;color:var(--txt);-webkit-text-fill-color:var(--txt)}
 .btn-text:hover{color:var(--gold)}
 .btn-text .arrow{transition:transform .22s var(--ease)}
 .btn-text:hover .arrow{transform:translateX(3px)}
-/* 極光邊框：只在 hover/focus 時出現，旋轉漸層不覆蓋文字 */
+/* 極光邊框：只在 hover/focus 時出現，旋轉漸層不覆蓋文字；色從 9 色調中取 */
 .btn-aurora{position:relative;overflow:hidden}
 .btn-aurora::before{
   content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;
-  background:conic-gradient(from 0deg,#ff4d2e,#ffb347,#7c5cff,#b4440c,#ff4d2e);
+  background:conic-gradient(from 0deg,#DED0AE,#BCB5AE,#A79E8E,#63594F,#DED0AE);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
   opacity:0;transition:none;pointer-events:none;
@@ -522,35 +523,35 @@ h1 .grad{background:none;color:var(--txt);-webkit-text-fill-color:var(--txt)}
   .btn-aurora:hover::before,.btn-aurora:focus-visible::before{animation:none}
 }
 
-/* Hero 圖：白底、細邊、低壓影；角標改白牌 */
-.hero-img{border-color:var(--line);box-shadow:0 24px 80px rgba(0,0,0,.10);background:#fff}
-.hero-img::after{background:linear-gradient(180deg,transparent 62%,rgba(251,251,253,.92))}
-.hero-badge{background:rgba(255,255,255,.88);color:var(--txt);border-color:var(--line)}
+/* Hero 圖：奶油白底、細邊、低壓影；角標改白牌 */
+.hero-img{border-color:var(--line);box-shadow:0 24px 80px rgba(72,60,45,.10);background:#FBF9F4}
+.hero-img::after{background:linear-gradient(180deg,transparent 62%,rgba(230,223,212,.94))}
+.hero-badge{background:rgba(251,249,244,.9);color:var(--txt);border-color:var(--line)}
 .hero-badge .dot{background:#2f9e44;box-shadow:none;animation:none}
 
-/* 統計：白卡、深色數字 */
+/* 統計：奶油白卡、深色數字 */
 .stats{gap:12px}
-.stat{background:#fff;border-color:var(--line);box-shadow:none}
+.stat{background:#FBF9F4;border-color:var(--line);box-shadow:none}
 .stat::before{display:none}
-.stat:hover{transform:none;border-color:var(--txt);box-shadow:0 12px 32px rgba(0,0,0,.06)}
+.stat:hover{transform:none;border-color:var(--txt);box-shadow:0 12px 32px rgba(72,60,45,.06)}
 .stat b{color:var(--txt)}
 .stat span{color:var(--muted)}
 
-/* 區段：白 / 極灰交替，取消彩色左線與彩色 h2 */
-.sec-mood{background:#fff}
+/* 區段：奶油白 / 深奶油交替，取消彩色左線與彩色 h2 */
+.sec-mood{background:#FBF9F4}
 .sec-mood::before{display:none}
 .sec-mood::after{display:none}
-.mood-value{background:#fff}
-.mood-trust{background:#f5f5f7}
-.mood-innovate{background:#fff}
+.mood-value{background:#FBF9F4}
+.mood-trust{background:#E6DFD4}
+.mood-innovate{background:#FBF9F4}
 .sec-mood .sec-head .k,.sec-mood .k{color:var(--gold)}
 .sec-mood .sec-head .k::before{content:""}
 .sec-mood .sec-head h2{color:var(--txt)}
 .sec-mood .card,.sec-mood .why .item{
-  background:#fff;border-color:var(--line);box-shadow:inset 0 1px 0 #fff;
+  background:#FBF9F4;border-color:var(--line);box-shadow:inset 0 1px 0 #FBF9F4;
 }
 .sec-mood .card:hover,.sec-mood .why .item:hover{
-  border-color:var(--txt);box-shadow:0 16px 40px rgba(0,0,0,.06);transform:translateY(-2px);
+  border-color:var(--txt);box-shadow:0 16px 40px rgba(72,60,45,.06);transform:translateY(-2px);
 }
 .sec-mood .card::after{background:var(--txt)}
 .card .ic{display:none}
@@ -560,45 +561,45 @@ h1 .grad{background:none;color:var(--txt);-webkit-text-fill-color:var(--txt)}
 .card ul li::before{content:"";top:50%;left:0;width:14px;height:1px;background:var(--gold);transform:translateY(-50%)}
 .why .item h4{color:var(--txt)}
 
-/* 報價：白卡、實心 featured 邊、ribbon 改近黑 */
+/* 報價：奶油白卡、實心 featured 邊、ribbon 深棕 */
 .price{gap:16px}
-.tier{background:#fff;border-color:var(--line);box-shadow:none}
-.tier:hover{transform:translateY(-2px);border-color:var(--txt);box-shadow:0 16px 40px rgba(0,0,0,.06)}
-.tier.featured{border-color:var(--txt);box-shadow:inset 0 0 0 1px var(--txt),0 20px 50px rgba(0,0,0,.07)}
-.tier.featured:hover{box-shadow:inset 0 0 0 1px var(--txt),0 26px 60px rgba(0,0,0,.09)}
+.tier{background:#FBF9F4;border-color:var(--line);box-shadow:none}
+.tier:hover{transform:translateY(-2px);border-color:var(--txt);box-shadow:0 16px 40px rgba(72,60,45,.06)}
+.tier.featured{border-color:var(--txt);box-shadow:inset 0 0 0 1px var(--txt),0 20px 50px rgba(72,60,45,.07)}
+.tier.featured:hover{box-shadow:inset 0 0 0 1px var(--txt),0 26px 60px rgba(72,60,45,.09)}
 .tier .trange{color:var(--txt)}
 .tier .tsub,.tier ul{color:var(--muted)}
 .tier ul li::before{content:"";top:50%;left:0;width:12px;height:12px;border:1.5px solid var(--gold);border-radius:50%;transform:translateY(-50%)}
-.ribbon{background:var(--txt);color:#fff;box-shadow:none}
+.ribbon{background:var(--txt);color:#FBF9F4;box-shadow:none}
 
-/* 收尾黑帶：白字 + 白按鈕，提供全頁最強對比 */
-.contact{background:var(--txt);border-color:var(--txt);color:#fff}
+/* 收尾深棕帶：奶油字 + 奶油按鈕，提供全頁最強對比 */
+.contact{background:var(--txt);border-color:var(--txt);color:#FBF9F4}
 .contact::before{display:none}
-.contact h2{color:#fff}
-.contact p{color:#b1b1b3}
-.contact .btn-pri{background:#fff;color:var(--txt);border-color:#fff}
-.contact .btn-pri:hover{background:#f5f5f7;color:var(--txt);border-color:#f5f5f7}
+.contact h2{color:#FBF9F4}
+.contact p{color:#CFC6BC}
+.contact .btn-pri{background:#FBF9F4;color:var(--txt);border-color:#FBF9F4}
+.contact .btn-pri:hover{background:#D3CFC2;color:var(--txt);border-color:#D3CFC2}
 
-/* 頁尾：極灰底 */
-footer{background:#f5f5f7;border-top-color:var(--line);color:var(--muted)}
+/* 頁尾：深奶油底 */
+footer{background:#E6DFD4;border-top-color:var(--line);color:var(--muted)}
 .sitemap a:hover,.backtop a{color:var(--txt)}
 
-/* 作品卡：白卡、細邊；hover 只加極淺陰影 */
-.lab-card{background:#fff;border-color:var(--line);box-shadow:none}
-.lab-card:hover{border-color:var(--txt);box-shadow:0 16px 40px rgba(0,0,0,.06)}
-.lab-card .badge{color:var(--gold);border-color:var(--line2);background:#fff}
-.lab-card .mini span{background:#f5f5f7;border-color:var(--line);color:var(--muted)}
-.theme-img{border-color:var(--line);box-shadow:0 20px 60px rgba(0,0,0,.08)}
+/* 作品卡：奶油白卡、細邊；hover 只加極淺陰影 */
+.lab-card{background:#FBF9F4;border-color:var(--line);box-shadow:none}
+.lab-card:hover{border-color:var(--txt);box-shadow:0 16px 40px rgba(72,60,45,.06)}
+.lab-card .badge{color:var(--gold);border-color:var(--line2);background:#FBF9F4}
+.lab-card .mini span{background:#D3CFC2;border-color:var(--line);color:var(--muted)}
+.theme-img{border-color:var(--line);box-shadow:0 20px 60px rgba(72,60,45,.08)}
 .theme-img:hover{border-color:var(--txt)}
-.toc .btn{background:#fff;border-color:var(--line2)}
+.toc .btn{background:#FBF9F4;border-color:var(--line2)}
 
 /* 短片/示範：畫面保持暗（影片本體），外框與控制條改克制 */
-.reel,.story{border-color:var(--line);box-shadow:0 24px 80px rgba(0,0,0,.10)}
+.reel,.story{border-color:var(--line);box-shadow:0 24px 80px rgba(72,60,45,.10)}
 .reel-ctrl{background:rgba(20,20,20,.72);border-color:rgba(255,255,255,.18)}
 .rc-btn{color:#d2d2d7}
-.rc-btn.is-active{background:#fff;color:var(--txt);box-shadow:none}
+.rc-btn.is-active{background:#FBF9F4;color:var(--txt);box-shadow:none}
 .reel-cap,.story-hint{background:rgba(20,20,20,.72);color:#fff;border-color:rgba(255,255,255,.18)}
-.reel-cap .dot,.story-hint .dot{background:#ffd27a;box-shadow:none}
+.reel-cap .dot,.story-hint .dot{background:#DED0AE;box-shadow:none}
 
 /* 進場：短一點、位移小，避免「飜入」的 AI 感 */
 .reveal{transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
